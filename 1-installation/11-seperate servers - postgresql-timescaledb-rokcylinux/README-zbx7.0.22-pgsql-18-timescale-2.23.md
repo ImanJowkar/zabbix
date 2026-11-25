@@ -277,7 +277,8 @@ CREATE EXTENSION IF NOT EXISTS timescaledb CASCADE;
 \dx
 
 # Patch Zabbix database
-\i /usr/share/zabbix-sql-scripts/postgresql/timescaledb/schema.sql
+\i /usr/share/zabbix/sql-scripts/postgresql/timescaledb/schema.sql
+
 exit
 exit
 

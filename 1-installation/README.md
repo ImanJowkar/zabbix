@@ -1544,8 +1544,19 @@ docker run -d \
 
 ```
 
+# new feature in zabbix 8
+* MCP Server
+* ClickHouse support
+* JSON Data Type
+* Complex Event Processing (CEP)
+* APM 
+* PostgreSQL High Availability
+* 
+* 
+* 
 
-# mcp
+
+## mcp
 ```sh
 
 # install n8n first from linux repository 
@@ -1606,7 +1617,7 @@ sudo docker run -d \
   --cap-add=IPC_LOCK \
   --ulimit nofile=262144:262144 \
   -v clickhouse_data:/var/lib/clickhouse \
-  clickhouse/clickhouse-server:26.4
+  hub.hamdocker.ir/clickhouse/clickhouse-server:26.8.17.4
 
 
 
@@ -1634,6 +1645,18 @@ sudo docker exec -it clickhouse \
 # history_str
 # history_text
 # history_uint
+
+
+
+vim /etc/zabbix/zabbix_server.conf
+-----------
+HistoryProvider=clickhouse;value_types="uint,dbl,str,log,text,json",url=http://localhost:8123,db=zabbix,username=zabbix,password=<password>
+----------
+
+systemctl restart zabbix-server.service
+
+
+
 
 vim /etc/zabbix/web/zabbix.conf.php
 -------------

@@ -125,7 +125,6 @@ curl -s http://127.0.0.1:8080/api/v0/outlet/metrics \
 ```
 ## config snmp
 ```sh
-
 # check snmp works on remote device
 
 sudo apt install -y snmp
