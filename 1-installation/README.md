@@ -1685,3 +1685,130 @@ SHOW TABLES;
 
 
 ```
+
+# JSON DataType
+
+## example 1 
+### create item with json datatype
+![alt text](img/json-data-1.png)
+
+```sh
+
+
+
+# Send valid JSON to the Zabbix trapper
+zabbix_sender \
+  -z 192.168.85.201 \
+  -s "host-bandarabbas" \
+  -k "json.data.1" \
+  -o '{"hostname":"web-01","cpu":85.5,"memory":72,"disk":91,"services":{"nginx":"running","mysql":"running"}}'
+
+
+
+# create some dependent items
+```
+![alt text](img/json-data-2.png)
+
+```sh
+
+# Simulate a high CPU value
+zabbix_sender -z 192.168.85.201 \
+  -s "host-bandarabbas" \
+  -k "json.data.1" \
+  -o '{"hostname":"web-01","cpu":95,"memory":72,"disk":91}'
+
+
+
+# Send an invalid JSON document
+zabbix_sender -z 127.0.0.1 \
+  -s "host-bandarabbas" \
+  -k "json.data.1" \
+  -o '{"cpu":85,}'
+
+
+
+
+zabbix_sender -z 192.168.85.201 \
+  -s "host-bandarabbas" \
+  -k "json.data.1" \
+  -o '{"hostname":"web-01","cpu":40,"memory":72,"disk":20}'
+
+
+
+
+
+# connect to your clickhouse db
+docker exec -ti clickhouse bash
+
+clickhouse-client --user zabbix --password 'test' --database zabbix
+
+
+SHOW TABLES;
+
+SHOW CREATE TABLE zabbix.history_json;
+
+
+
+SELECT
+    itemid,
+    clock_ns,
+    value
+FROM zabbix.history_json
+ORDER BY clock_ns DESC
+LIMIT 5;
+
+
+SELECT
+    clock_ns,
+    value.cpu AS cpu,
+    value.memory AS memory,
+    value.disk AS disk
+FROM zabbix.history_json
+ORDER BY clock_ns DESC
+LIMIT 10;
+```
+
+## example 2
+```sh
+
+
+python3 -m venv venv
+source venv/bin/activate
+
+pip install flask psutil
+
+
+vim app.py
+-----
+from flask import Flask, jsonify
+import psutil
+import time
+
+app = Flask(__name__)
+
+request_count = 0
+
+@app.route("/health")
+def health():
+    global request_count
+    request_count += 1
+
+    return jsonify({
+        "status": "healthy",
+        "cpu": psutil.cpu_percent(interval=0.1),
+        "memory": psutil.virtual_memory().percent,
+        "uptime": int(time.time() - psutil.boot_time()),
+        "requests": request_count
+    })
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000)
+
+
+-----
+
+
+
+python app.py
+
+```
