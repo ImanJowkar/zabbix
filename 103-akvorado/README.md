@@ -151,7 +151,7 @@ metadata:
   providers:
     - type: snmp
       credentials:
-        "192.168.232.244/32":
+        "192.168.85.12/32":
           communities:
             - "public"
 
