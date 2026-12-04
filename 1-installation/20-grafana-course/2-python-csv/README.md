@@ -184,10 +184,9 @@ time,city,temp
 
 # run python app
 ```sh
-python 1-app-more-col.py
+python 1-app.py
 
 ls -lah 
-python3 -m http.server
 
 ```
 
@@ -201,10 +200,7 @@ podman exec -ti grafana sh
 cd /var/lib/grafana/plugins/
 unzip yesoreyeram-infinity-datasource-4.0.0.linux-amd64.zip
 exit
-podman restart grafana
-
-
-
+podman compose restart
 
 ```
 ![alt text](img/1.png)
@@ -234,6 +230,13 @@ podman restart grafana
 
 
 ## example - 2 - Revenue by City - Bar chart
+```
+
+
+```
+
+
+
 ### Convert field type
 ![alt text](img/2.png)
 
@@ -262,6 +265,23 @@ podman restart grafana
 ### Group by
 ![alt text](img/9.png)
 
+
+
+
+## example - 3.5 - Revenue by Product and city
+### Convert field type
+![alt text](img/2.png)
+
+
+### Add field from calculation
+![alt text](img/3.png)
+
+
+### Group by
+![alt text](img/3.5.png)
+
+### add another transformation --> Grouping to matrix
+![alt text](img/matrix.png)
 
 
 
