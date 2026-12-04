@@ -283,7 +283,7 @@ podman compose restart
 ### add another transformation --> Grouping to matrix
 ![alt text](img/matrix.png)
 
-
+![alt text](img/pic1.png)
 
 
 ## example - 4 - Revenue over Time per city
@@ -326,7 +326,7 @@ use this query and use script **3-app-filter-data.py**
 http://192.168.85.74:8000/sales.csv?from=${__from}&to=${__to}
 
 
-### geo map
+# geo map
 ```sh
 ------
 city,lat,lon,sales
@@ -346,4 +346,102 @@ Kermanshah,34.31,47.07,230
 ![alt text](img/26.png)
 ![alt text](img/27.png)
 ![alt text](img/28.png)
+
+
+
+
+
+# Infra data
+```sh
+
+# use this data
+---------
+hostname,site,type,vendor,cpu,memory,disk,latency,status
+SRV-01,DC1,Server,Dell,42,65,55,2,1
+SRV-02,DC1,Server,HP,91,88,92,3,1
+SRV-03,DC2,Server,Dell,72,81,78,5,1
+RTR-01,DC2,Router,Cisco,32,45,,12,1
+RTR-02,DC3,Router,Mikrotik,65,52,,45,1
+FW-01,DC1,Firewall,Fortinet,87,72,,15,1
+FW-02,DC2,Firewall,Fortinet,,,,,0
+SW-01,DC3,Switch,Cisco,18,61,,1,1
+
+---------
+```
+## add another visualization 
+### Add field override → Fields with name → status → Value mappings - (use table)
+#### for status
+![alt text](img/noc1.png)
+
+![alt text](img/noc2.png)
+
+#### for cpu
+![alt text](img/noc3.png)
+![alt text](img/noc4.png)
+
+
+#### you can use regex
+^(cpu|memory|disk)$
+![alt text](img/noc5.png)
+
+#### set no value to N/A
+![alt text](img/noc6.png)
+![alt text](img/noc7.png)
+
+![alt text](img/noc8.png)
+
+#### add latency override
+![alt text](img/noc9.png)
+
+#### Total devices
+![alt text](img/total-device.png)
+
+
+#### Online and offline Devices
+duplicate from total device and add transformation
+Transformations → Add transformation → Filter data by values
+![alt text](img/online-device.png)
+
+
+![alt text](img/offline-device.png.png)
+
+
+
+#### Percentage of online devices
+![alt text](img/onlone-percent.png)
+![alt text](img/online-percent2.png)
+
+
+
+# Variable
+# use this data
+```sh
+---------
+hostname,site,type,vendor,cpu,memory,disk,latency,status
+SRV-01,DC1,Server,Dell,42,65,55,2,1
+SRV-02,DC1,Server,HP,91,88,92,3,1
+SRV-03,DC2,Server,Dell,72,81,78,5,1
+RTR-01,DC2,Router,Cisco,32,45,,12,1
+RTR-02,DC3,Router,Mikrotik,65,52,,45,1
+FW-01,DC1,Firewall,Fortinet,87,72,,15,1
+FW-02,DC2,Firewall,Fortinet,,,,,0
+SW-01,DC3,Switch,Cisco,18,61,,1,1
+---------
+
+```
+
+![alt text](img/var1.png)
+#### add and select type custom
+![alt text](img/var2.png)
+![alt text](img/var3.png)
+
+#### now go to table panel and add transformation
+![alt text](img/var4.png)
+
+
+if you enable two below value
+![alt text](img/var5.png)
+you can use below regex
+^${site:regex}$
+
 
