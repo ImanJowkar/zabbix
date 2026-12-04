@@ -1,3 +1,11 @@
+## add test data 
+![alt text](img/99.png)
+```sh
+
+
+
+```
+
 # transformation
 ### Add field from calculation
 
@@ -176,8 +184,10 @@ time,city,temp
 
 # run python app
 ```sh
-python app.py
+python 1-app-more-col.py
 
+ls -lah 
+python3 -m http.server
 
 ```
 
@@ -185,6 +195,14 @@ python app.py
 ## work with csv in grafana
 ```sh
 # use infinity in grafana, download and import 
+cp yesoreyeram-infinity-datasource-4.0.0.linux-amd64.zip /var/lib/containers/storage/volumes/grafana_data/_data/plugins/
+
+podman exec -ti grafana sh
+cd /var/lib/grafana/plugins/
+unzip yesoreyeram-infinity-datasource-4.0.0.linux-amd64.zip
+exit
+podman restart grafana
+
 
 
 
