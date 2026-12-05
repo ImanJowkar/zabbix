@@ -1812,3 +1812,56 @@ if __name__ == "__main__":
 python app.py
 
 ```
+
+
+
+## Zabbix bridge adapter
+
+![alt text](img/zbx-bridge-adaptor.png)
+
+```sh
+
+dnf install zabbix-bridge-adapter
+systemctl enable zabbix-bridge-adapter.service --now
+
+
+
+vim /etc/zabbix/zabbix_server.conf
+------
+EnableMobileDevices=1
+BridgeAdapterURL=http://127.0.0.1:10054/rpc
+------
+
+# open zabbix and file server ip in Report -> system information
+
+```
+![alt text](img/sysinfo.png)
+
+```sh
+
+zabbix_bridge_adapter license show
+
+
+cp /usr/share/doc/zabbix-bridge-adapter/zabbix_bridge_adapter.bootstrap.conf.example ~/bootstrap.conf
+
+
+vim /etc/zabbix/zabbix_bridge_adapter.conf
+----
+EULAVersion=2026-09-29
+ServerId=01a1ab3b-1ff7-7b24-8ade-e70876bbaff5
+ZabbixAPIURL=http://127.0.0.1/api_jsonrpc.php
+ZabbixAPITLSConnect=disabled
+----
+
+
+zabbix_bridge_adapter setup --non-interactive --bootstrap-file ~/bootstrap.conf
+
+zabbix_bridge_adapter \
+  -c /etc/zabbix/zabbix_bridge_adapter.conf \
+  license accept --non-interactive --version "2026-09-29"
+
+systemctl restart zabbix-bridge-adapter.service
+systemctl enable zabbix-bridge-adapter
+chmod og+r /var/lib/zabbix-bridge-adapter/eula-acceptance.jsonl
+
+```
