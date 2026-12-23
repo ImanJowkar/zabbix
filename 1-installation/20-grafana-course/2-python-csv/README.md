@@ -360,12 +360,11 @@ hostname,site,type,vendor,cpu,memory,disk,latency,status
 SRV-01,DC1,Server,Dell,42,65,55,2,1
 SRV-02,DC1,Server,HP,91,88,92,3,1
 SRV-03,DC2,Server,Dell,72,81,78,5,1
-RTR-01,DC2,Router,Cisco,32,45,,12,1
-RTR-02,DC3,Router,Mikrotik,65,52,,45,1
-FW-01,DC1,Firewall,Fortinet,87,72,,15,1
-FW-02,DC2,Firewall,Fortinet,,,,,0
-SW-01,DC3,Switch,Cisco,18,61,,1,1
-
+RTR-01,DC2,Router,Cisco,32,45,6,12,1
+RTR-02,DC3,Router,Mikrotik,65,52,8,45,1
+FW-01,DC1,Firewall,Fortinet,87,72,9,15,1
+FW-02,DC2,Firewall,Fortinet,12,54,88,2,0
+SW-01,DC3,Switch,Cisco,18,61,97,1,1
 ---------
 ```
 ## add another visualization 
@@ -383,65 +382,3 @@ SW-01,DC3,Switch,Cisco,18,61,,1,1
 #### you can use regex
 ^(cpu|memory|disk)$
 ![alt text](img/noc5.png)
-
-#### set no value to N/A
-![alt text](img/noc6.png)
-![alt text](img/noc7.png)
-
-![alt text](img/noc8.png)
-
-#### add latency override
-![alt text](img/noc9.png)
-
-#### Total devices
-![alt text](img/total-device.png)
-
-
-#### Online and offline Devices
-duplicate from total device and add transformation
-Transformations → Add transformation → Filter data by values
-![alt text](img/online-device.png)
-
-
-![alt text](img/offline-device.png.png)
-
-
-
-#### Percentage of online devices
-![alt text](img/onlone-percent.png)
-![alt text](img/online-percent2.png)
-
-
-
-# Variable
-# use this data
-```sh
----------
-hostname,site,type,vendor,cpu,memory,disk,latency,status
-SRV-01,DC1,Server,Dell,42,65,55,2,1
-SRV-02,DC1,Server,HP,91,88,92,3,1
-SRV-03,DC2,Server,Dell,72,81,78,5,1
-RTR-01,DC2,Router,Cisco,32,45,,12,1
-RTR-02,DC3,Router,Mikrotik,65,52,,45,1
-FW-01,DC1,Firewall,Fortinet,87,72,,15,1
-FW-02,DC2,Firewall,Fortinet,,,,,0
-SW-01,DC3,Switch,Cisco,18,61,,1,1
----------
-
-```
-
-![alt text](img/var1.png)
-#### add and select type custom
-![alt text](img/var2.png)
-![alt text](img/var3.png)
-
-#### now go to table panel and add transformation
-![alt text](img/var4.png)
-
-
-if you enable two below value
-![alt text](img/var5.png)
-you can use below regex
-^${site:regex}$
-
-

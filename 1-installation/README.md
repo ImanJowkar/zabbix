@@ -1865,3 +1865,6 @@ systemctl enable zabbix-bridge-adapter
 chmod og+r /var/lib/zabbix-bridge-adapter/eula-acceptance.jsonl
 
 ```
+
+
+## Modbus tcp and rtu
