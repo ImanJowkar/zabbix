@@ -1,0 +1,68 @@
+services:
+  grafana:
+    image: hub.hamdocker.ir/grafana/grafana:13.3.2
+    container_name: grafana
+    restart: unless-stopped
+
+    environment:
+      # GF_SERVER_DOMAIN: grafana.linuxdevops.ir
+      # GF_SERVER_ROOT_URL: https://grafana.linuxdevops.ir
+      # GF_SERVER_PROTOCOL: http
+      # GF_SERVER_ENFORCE_DOMAIN: "true"
+
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: "YourStrere"
+      GF_SECURITY_SECRET_KEY: "FFSSDADFASDFASDF"
+
+      # GF_SECURITY_COOKIE_SECURE: "true"
+      # GF_SECURITY_COOKIE_SAMESITE: strict
+      # GF_SECURITY_DISABLE_GRAVATAR: "true"
+
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+
+      GF_LOG_MODE: console
+      GF_LOG_LEVEL: info
+
+      # Disable automatic plugin installation
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+      GF_PLUGINS_PREINSTALL_AUTO_UPDATE: "false"
+
+      # Disable update checks
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+
+      # Disable usage reporting
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+
+
+      GF_PLUGINS_PUBLIC_KEY_RETRIEVAL_DISABLED: "true"
+
+    volumes:
+      - grafana_data:/var/lib/grafana
+    ports:
+      - "3000:3000"
+    networks:
+      - grafana_backend
+
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "wget --quiet --tries=1 --spider http://localhost:3000/api/health || exit 1"
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+
+volumes:
+  grafana_data:
+    name: grafana_data
+
+
+networks:
+  grafana_backend:
+    name: grafana_backend
+    driver: bridge

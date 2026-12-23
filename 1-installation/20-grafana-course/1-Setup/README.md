@@ -40,7 +40,39 @@ systemctl restart grafana-server.service
 
 ```
 
-# Grafana with sqlite
+# Grafana with sqlite without nginx
+```sh
+apt update
+apt install -y podman podman-compose
+
+mkdir grafana
+cd grafana
+
+
+docker compose -f docker-compose.no-nginx.yaml up -d
+
+# reset admin password
+docker compose exec grafana grafana cli admin reset-admin-password 'NewStrongPassword'
+
+docker compose exec grafana grafana-cli admin reset-admin-password 'NewStrongPassword'
+
+
+# add plugin manually
+
+cp /home/iman/alexanderzobnin-zabbix-app-6.6.0.linux-amd64.zip /var/lib/docker/volumes/grafana_data/_data/plugins/
+docker compose -f docker-compose-pgsql.yaml exec -ti grafana bash
+cd /var/lib/grafana/plugins
+unzip alexanderzobnin-zabbix-app-6.6.0.linux-amd64.zip
+
+exit
+
+docker compose -f docker-compose-pgsql.yaml restart grafana
+
+
+```
+
+
+# Grafana with sqlite and nginx
 
 ```sh
 apt update
@@ -215,17 +247,3 @@ select * from data_source;
 
 ```
 
-# add plugin manually
-
-```sh
-cp /home/iman/alexanderzobnin-zabbix-app-6.6.0.linux-amd64.zip /var/lib/docker/volumes/grafana_data/_data/plugins/
-docker compose -f docker-compose-pgsql.yaml exec -ti grafana bash
-cd /var/lib/grafana/plugins
-unzip alexanderzobnin-zabbix-app-6.6.0.linux-amd64.zip
-
-exit
-
-docker compose -f docker-compose-pgsql.yaml restart grafana
-
-
-```

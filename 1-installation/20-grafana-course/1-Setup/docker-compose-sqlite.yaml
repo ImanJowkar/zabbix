@@ -36,9 +36,12 @@ services:
       GF_ANALYTICS_REPORTING_ENABLED: "false"
 
 
+      GF_PLUGINS_PUBLIC_KEY_RETRIEVAL_DISABLED: "true"
+
     volumes:
       - grafana_data:/var/lib/grafana
-
+    ports:
+      - "3000:3000"
     networks:
       - grafana_backend
 
